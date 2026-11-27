@@ -1,0 +1,13 @@
+{
+  "name": "blackbox-relay",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Internet server for Blackbox live boards, runs on Cloudflare Workers free plan",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

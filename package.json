@@ -1,0 +1,92 @@
+{
+  "name": "blackbox",
+  "productName": "Blackbox",
+  "version": "2.2.0",
+  "description": "Offline whiteboard and reference board",
+  "main": "main.js",
+  "author": "Hasan Jubair",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "vendor": "node scripts/build-vendor.js",
+    "web": "node scripts/build-web.js",
+    "dist": "electron-builder --win --x64",
+    "dir": "electron-builder --win --x64 --dir"
+  },
+  "devDependencies": {
+    "ag-psd": "^28.0.0",
+    "docx-preview": "^0.3.5",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.0",
+    "jszip": "^3.10.1",
+    "lucide-static": "^0.460.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "pptx-preview": "^1.0.5",
+    "three": "^0.170.0",
+    "yjs": "^13.6.33"
+  },
+  "build": {
+    "appId": "com.hasanjubair.blackbox",
+    "productName": "Blackbox",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "live-lan.js",
+      "relay-room.js",
+      "renderer/**/*",
+      "build/icon.*"
+    ],
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "icon": "build/icon.png",
+      "category": "public.app-category.graphics-design",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "darkModeSupport": true,
+      "artifactName": "Blackbox-${version}-mac.${ext}"
+    },
+    "dmg": {
+      "title": "Blackbox",
+      "artifactName": "Blackbox-${version}-mac.${ext}",
+      "contents": [{ "x": 150, "y": 190 }, { "x": 410, "y": 190, "type": "link", "path": "/Applications" }],
+      "window": { "width": 560, "height": 380 }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Blackbox",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "Blackbox-portable-${version}.exe"
+    }
+  },
+  "dependencies": {
+    "ws": "^8.23.0"
+  }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f3f3f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Blackbox">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data: blob: ws: wss:; font-src 'self' data:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blackbox</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+<textarea id="ed" spellcheck="false" autocomplete="off" aria-label="Edit text"></textarea>
+<video id="vid" playsinline></video>
+<div id="docview"></div>
+<div id="m3d"></div>
+
+<header id="titlebar"></header>
+<aside id="sidebar"></aside>
+
+<div id="empty" hidden>
+  <p class="lead">Drop images, videos, PDFs, PSDs or 3D models here</p>
+  <p>Double click to type, press <kbd>N</kbd> for a note, <kbd>Ctrl</kbd> <kbd>K</kbd> for every command.</p>
+  <p class="tpl-h">Or start from a template</p>
+  <div id="tplRow"></div>
+</div>
+
+<div class="panel" id="boardbar">
+  <input id="boardName" maxlength="80" aria-label="Board name" spellcheck="false">
+  <span id="saveState"></span>
+</div>
+<nav class="panel" id="tools" aria-label="Tools"></nav>
+<div class="panel" id="actions"></div>
+<div class="panel" id="ctx" hidden></div>
+<div class="panel" id="vbar" hidden></div>
+<div class="panel" id="wbar" hidden></div>
+<div class="panel" id="zoom"></div>
+
+<div class="panel pop" id="menu" hidden></div>
+<div class="panel pop" id="pop" hidden></div>
+<div class="panel" id="help" hidden></div>
+<div id="palette" hidden>
+  <div class="panel pal-box">
+    <input id="paletteInput" placeholder="Search commands and boards" spellcheck="false" autocomplete="off">
+    <div id="paletteList"></div>
+  </div>
+</div>
+<div id="modal" hidden><div class="panel" id="modalBox"></div></div>
+<div id="toast" role="status"></div>
+
+<script src="js/web-api.js"></script>
+<script src="vendor/pdf.js"></script>
+<script src="vendor/psd.js"></script>
+<script src="vendor/pdf-lib.js"></script>
+<script src="vendor/three-viewer.js"></script>
+<script src="vendor/yjs.js"></script>
+<script src="js/core.js"></script>
+<script src="js/render.js"></script>
+<script src="js/media.js"></script>
+<script src="js/input.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/features.js"></script>
+<script src="js/boards.js"></script>
+<script src="js/live.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
