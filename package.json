@@ -5,7 +5,7 @@
   "description": "Offline whiteboard and reference board",
   "main": "main.js",
   "author": "Hasan Jubair",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "start": "electron .",
@@ -44,7 +44,14 @@
       "build/icon.*"
     ],
     "mac": {
-      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
       "icon": "build/icon.png",
       "category": "public.app-category.graphics-design",
       "identity": "-",
@@ -55,8 +62,22 @@
     "dmg": {
       "title": "Blackbox",
       "artifactName": "Blackbox-${version}-mac.${ext}",
-      "contents": [{ "x": 150, "y": 190 }, { "x": 410, "y": 190, "type": "link", "path": "/Applications" }],
-      "window": { "width": 560, "height": 380 }
+      "contents": [
+        {
+          "x": 150,
+          "y": 190
+        },
+        {
+          "x": 410,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 560,
+        "height": 380
+      }
     },
     "win": {
       "target": [
