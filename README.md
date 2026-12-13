@@ -1,100 +1,123 @@
-# Blackbox 2.2.0
+# Blackbox
 
-Windows এর জন্য একটা অফলাইন হোয়াইটবোর্ড আর রেফারেন্স বোর্ড। ইন্টারনেট ছাড়াই সব কাজ করে।
+**An offline whiteboard and reference board for Windows — everything works without the internet.**
 
-## চালানো
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Web-lightgrey)
+![Electron](https://img.shields.io/badge/built%20with-Electron%2045-47848F)
 
-তৈরি করা অ্যাপ: `Blackbox-win-x64.zip` খুলে `Blackbox.exe` চালাও। কিছু ইনস্টল করতে হবে না।
+> 🇧🇩 বাংলা ডকুমেন্টেশন: [README.bn.md](README.bn.md)
 
-ইনস্টলার বানাতে চাইলে: পিসিতে Node.js (LTS) ইনস্টল করো, তারপর এই সোর্স ফোল্ডারে `build.bat` ডাবল ক্লিক করো। `release` ফোল্ডারে দুটো ফাইল পাবে। `Blackbox Setup 2.2.0.exe` হলো ইনস্টলার, যেটা কোথায় ইনস্টল হবে জিজ্ঞেস করে। `Blackbox-portable-2.2.0.exe` ইনস্টল ছাড়াই চলে।
+Blackbox is a desktop app for pinning images, video, documents and 3D models onto an infinite canvas, writing and sketching around them, and keeping each board private on your own disk. It was built for people who need a dependable workspace **without reliable internet** — designers collecting references, teachers preparing lessons, teams planning on a shared office network.
 
-কোড বদলে সরাসরি টেস্ট করতে চাইলে `run.bat` চালাও।
+---
 
-## ডেটা কোথায় থাকে
+## Screenshots
 
-প্রথমবার চালালে অ্যাপ জিজ্ঞেস করে বোর্ডগুলো কোন ফোল্ডারে রাখবে। সাধারণত `Documents\Blackbox`। প্রতিটা বোর্ড আলাদা ফোল্ডার, নাম `বোর্ডের নাম [id]`, তাই Explorer থেকে প্রতিটার সাইজ দেখা যায়। ভেতরে থাকে `board.json`, ছবি ভিডিও ফাইলের `media`, আর ভার্শন হিস্টোরির `.history`।
+<!--
+TODO: add real screenshots. Drop PNGs into docs/screenshots/ and uncomment the lines below.
+Suggested shots: the main canvas with mixed media, the password-lock dialog, a live
+collaboration session showing other cursors, and a 3D model on the board.
+-->
+<!-- ![The Blackbox canvas](docs/screenshots/canvas.png) -->
+<!-- ![A password-locked board](docs/screenshots/lock.png) -->
+<!-- ![Live collaboration with shared cursors](docs/screenshots/live.png) -->
 
-অ্যাপ আনইনস্টল করলে বা পিসি রিসেট দিলে এই ফোল্ডার মোছে না (অন্য ড্রাইভে বা ক্লাউড ফোল্ডারে রাখলে আরও নিরাপদ)। আবার ইনস্টল করে প্রথম স্ক্রিনে "Choose a folder" দিয়ে সেই ফোল্ডার দেখালেই সব বোর্ড ফিরে আসে। পরে বদলাতে চাইলে Preferences থেকে Data folder।
+_Screenshots coming soon._
 
-পুরোনো Offline Board এর বোর্ডগুলোও প্রথম স্ক্রিন থেকে আনা যায়।
+---
 
-## পাসওয়ার্ড লক
+## Features
 
-বোর্ড মেনু থেকে পাসওয়ার্ড দিলে সেই বোর্ডের লেখা আর সব মিডিয়া ফাইল ডিস্কে এনক্রিপ্ট হয়ে যায়। ফোল্ডার থেকে খুললেও কিছু দেখা যায় না। পাসওয়ার্ড ভুলে গেলে বোর্ড আর ফেরত পাওয়ার কোনো উপায় নেই, তাই পাসওয়ার্ড কোথাও লিখে রেখো।
+- **Fully offline.** Core features need no server and no account. Your boards live in plain folders on your disk.
+- **Any kind of reference.** Import images, GIFs, video, PSD (flattened), AI (when PDF-compatible), PDF, Word, PowerPoint, and 3D models (GLB, GLTF, FBX, OBJ).
+- **Password-locked boards.** Lock a board and its text and media are encrypted on disk — unreadable even if someone opens the folder directly.
+- **Live collaboration.** Share a board over your local network automatically, or over the internet via a free Cloudflare relay. Edits, cursors and names sync in real time, and everything is end-to-end encrypted by the share code.
+- **Cross-platform reach.** A native Windows app, a Mac DMG build, and a browser version you can host yourself.
+- **Version history.** Every board keeps its own `.history`.
 
-## কোন ফাইল আনা যায়
+## Install & run
 
-ছবি, GIF, ভিডিও, PSD (flatten হয়ে), AI (PDF compatible হলে), PDF, Word, PowerPoint, আর 3D মডেল GLB, GLTF, FBX, OBJ। Word আর PowerPoint কনভার্টের জন্য অ্যাপ প্রথমে MS Office খোঁজে, না পেলে LibreOffice, তাও না পেলে নিজের ভেতরের কনভার্টার ব্যবহার করে। নিজের কনভার্টারে জটিল লেআউট পুরোপুরি এক রকম না-ও দেখাতে পারে।
+### Windows (easiest)
 
-## দরকারি শর্টকাট
+Download the latest release, unzip, and run `Blackbox.exe`. Nothing to install.
 
-| কাজ | কী |
+### Build the Windows installer yourself
+
+Install [Node.js (LTS)](https://nodejs.org), then from the source folder run `build.bat`. You'll get two files in the `release` folder:
+- `Blackbox Setup <version>.exe` — an installer that asks where to install.
+- `Blackbox-portable-<version>.exe` — runs without installing.
+
+To test code changes directly, run `run.bat`.
+
+### macOS (DMG)
+
+A DMG can only be built on a Mac. Install Node.js, then Control-click `build-mac.command` and choose **Open**. After a few minutes you'll find `Blackbox-<version>-mac.dmg` in the `release` folder. It's a Universal build (Apple Silicon + Intel).
+
+> The app is ad-hoc signed, not signed with a paid Apple Developer certificate, so the first launch is blocked by macOS. Open **System Settings → Privacy & Security** and click **Open Anyway** once.
+
+## Where your data lives
+
+The first time you run Blackbox it asks which folder to keep boards in (usually `Documents\Blackbox`). Each board is its own folder named `Board name [id]`, so you can see each one's size in your file explorer. Inside are `board.json`, a `media` folder for image/video files, and `.history` for version history.
+
+Uninstalling the app or resetting your PC does **not** delete this folder. To restore your boards, reinstall and point the first screen ("Choose a folder") at the same folder. You can change the location later in **Preferences → Data folder**. Boards from the older Offline Board app can also be imported from the first screen.
+
+## Password lock
+
+From the board menu, set a password to encrypt that board's text and all its media files on disk. **If you forget the password there is no way to recover the board** — write it down somewhere safe.
+
+## Keyboard shortcuts
+
+| Action | Key |
 |---|---|
-| স্ক্রিনশট সরাসরি বোর্ডে | Alt+Shift+S (Preferences থেকে বদলানো যায়) |
-| ফাইল যোগ | I |
-| ফ্রেম | F |
-| সিলেকশন ছবি হিসেবে কপি | Ctrl+Shift+C |
-| ফরম্যাট কপি / পেস্ট | Ctrl+Alt+C / Ctrl+Alt+V |
-| PNG এক্সপোর্ট | Ctrl+E |
-| প্রিন্ট | Ctrl+P |
-| সব শর্টকাট | Shift+/ (?) |
+| Screenshot straight onto the board | `Alt+Shift+S` (configurable in Preferences) |
+| Add a file | `I` |
+| Frame | `F` |
+| Copy selection as image | `Ctrl+Shift+C` |
+| Copy / paste formatting | `Ctrl+Alt+C` / `Ctrl+Alt+V` |
+| Export PNG | `Ctrl+E` |
+| Print | `Ctrl+P` |
+| Show all shortcuts | `Shift+/` (`?`) |
 
-রুলার থেকে টেনে গাইড বের করো, আবার রুলারে টেনে ফেললে মুছে যায়।
+Drag from the ruler to pull out a guide; drag it back onto the ruler to remove it.
 
-## সোর্স নিয়ে
+## Live boards (working together)
 
-Electron 45, কোনো সার্ভার নেই। মূল ফাইল `main.js`, `preload.js` আর `renderer` ফোল্ডার। `scripts/build-vendor.js` দিয়ে pdf.js, three.js, ag-psd ইত্যাদি `renderer/vendor` এ তৈরি হয়।
+Open the three-dot menu and choose **Share live** to get a code like `ZKFW-TJDP-7ZRR-5TST`. Send it to a colleague; they choose **Join a live board** and enter the code to open the board on their side. You can then edit together and see each other's cursors and names.
 
-## লাইভ বোর্ড (একসাথে কাজ)
+On the same office WiFi or network there's nothing to configure — the app discovers peers itself. (Allow the Windows Firewall prompt the first time.) All board text and files are encrypted with the code; the relay server cannot read anything. **Stop sharing** retires the code; anyone who joined keeps their own copy.
 
-তিন ডটের মেনু থেকে Share live চাপলে একটা কোড পাবে, যেমন `ZKFW-TJDP-7ZRR-5TST`। কোডটা কলিগ বা বন্ধুকে পাঠাও। সে তার Blackbox এ মেনু থেকে Join a live board চেপে কোডটা দিলে বোর্ডটা তার কাছে খুলে যাবে। এরপর দুজন একসাথে এডিট করতে পারবে, একে অপরের কার্সার আর নাম দেখা যাবে। উপরে সবুজ Live চিহ্ন আর পাশে যারা বোর্ডে আছে তাদের নামের প্রথম অক্ষর থাকে, ক্লিক করলে তার জায়গায় চলে যাবে।
+For people joining over the internet you'll need to host the small relay server — see below.
 
-একই অফিস WiFi বা নেটওয়ার্কে থাকলে কিছু সেট করতে হয় না, অ্যাপ নিজেই খুঁজে নেয়। প্রথমবার Windows Firewall অনুমতি চাইলে Allow দিও। দূরের কেউ যোগ দিতে চাইলে একটা ইন্টারনেট সার্ভার লাগবে, নিচের অংশ দেখো।
+### Hosting the internet relay (Cloudflare, free)
 
-বোর্ডের সব লেখা আর ফাইল কোড দিয়ে এনক্রিপ্ট হয়ে যায়, সার্ভার নিজে কিছু পড়তে পারে না। যার কাছে কোড, সে বোর্ডে ঢুকতে পারবে। Stop sharing দিলে কোডটা আর কাজ করে না। যারা যোগ দিয়েছিল, তাদের কাছে বোর্ডের একটা কপি থেকে যায়।
+The server code is in the `server` folder and runs on Cloudflare Workers' free plan (it uses Durable Objects with `new_sqlite_classes`, so no paid features are required). Create a free Cloudflare account, then either run `deploy-server.bat` (Windows, Node.js installed), or deploy manually:
 
-## ইন্টারনেট সার্ভার বসানো (Cloudflare, ফ্রি)
-
-সার্ভারের কোড `server` ফোল্ডারে তৈরি আছে। cloudflare.com এ একটা ফ্রি অ্যাকাউন্ট খুলে রাখো। তারপর দুটো উপায়ের যেকোনো একটা।
-
-Claude Code দিয়ে: এই সোর্স ফোল্ডারে Claude Code চালিয়ে নিচের লেখাটা হুবহু কপি করে দাও। ব্রাউজারে Cloudflare লগইন চাইলে Allow দিও।
-
-```
-server ফোল্ডারের Blackbox relay সার্ভারটা আমার Cloudflare অ্যাকাউন্টে deploy করো।
-ধাপগুলো: server ফোল্ডারে npm install, তারপর npx wrangler login (ব্রাউজারে আমি Allow দেব), তারপর npx wrangler deploy।
-এটা Durable Objects ব্যবহার করে, wrangler.jsonc তে new_sqlite_classes দেওয়া আছে, তাই Workers Free plan এই চলবে। কোনো paid ফিচার চালু করবে না।
-deploy শেষে workers.dev ঠিকানাটা আমাকে দেখাও। deploy এর আগে মূল ফোল্ডারে npm install আর npm run web চালিয়ে নাও, যাতে server/public এ ওয়েব ভার্শন নতুন করে তৈরি হয়।
-তারপর দুটো Blackbox উইন্ডো চালিয়ে
-(একটায় BLACKBOX_NO_LAN=1 env দিয়ে, যাতে অফিস নেটওয়ার্ক বাদ দিয়ে শুধু ইন্টারনেট দিয়ে যুক্ত হয়)
-Preferences এ ঠিকানাটা বসিয়ে Share live আর Join a live board দিয়ে পরীক্ষা করো যে দুই দিকে এডিট পৌঁছাচ্ছে।
-API token বা পাসওয়ার্ড আমার কাছে চাইবে না।
+```bash
+cd server
+npm install
+npx wrangler login      # approve in the browser
+npx wrangler deploy
 ```
 
-নিজে করতে চাইলে: পিসিতে Node.js থাকলে `deploy-server.bat` ডাবল ক্লিক করো। ব্রাউজারে লগইন করে Allow দিলে কয়েক সেকেন্ডে একটা ঠিকানা দেখাবে, যেটা `workers.dev` দিয়ে শেষ হয়।
+Before deploying, run `npm install` and `npm run web` in the root folder so the latest web build lands in `server/public`. After deploy, copy the `workers.dev` address into **Preferences → "Internet server for live boards"** in Blackbox — everyone joining over the internet sets the same address.
 
-দুই ক্ষেত্রেই শেষ কাজ একটা: ঠিকানাটা Blackbox এর মেনু থেকে Preferences এ "Internet server for live boards" ঘরে বসাও। যারা ইন্টারনেট দিয়ে যোগ দেবে, তাদের Blackbox এও একই ঠিকানা বসাতে হবে।
+The free plan allows 100,000 requests/day; past that the server pauses for the day with no bill — plenty for a small team. You can also run the relay locally with `node relay-server.js 8787`.
 
-ফ্রি প্ল্যানে দিনে ১,০০,০০০ রিকোয়েস্টের সীমা আছে, সীমা পার হলে সেদিনের মতো সার্ভার থেমে যায়, কোনো বিল আসে না। ছোট দলের নিয়মিত কাজে এটা যথেষ্ট। সার্ভার নিজের কম্পিউটারে চালাতে চাইলে `node relay-server.js 8787` দিয়েও চলে।
+## Blackbox in the browser (for Mac and beyond)
 
-## ব্রাউজারে Blackbox (Mac এর জন্য)
+Once the relay is hosted, the same address also serves the web version of Blackbox — open it in Safari or Chrome and the app runs with nothing to install. In Safari, **File → Add to Dock** makes it behave like a standalone app. **Share live** also offers a **Copy invite link** button that embeds both the server address and the code, so a Mac user clicking the link drops straight into the board.
 
-সার্ভার বসালে সেই একই ঠিকানায় Blackbox এর ওয়েব ভার্শনও চালু হয়। ঠিকানাটা Safari বা Chrome এ খুললেই অ্যাপ চলে, কিছু ইনস্টল করতে হয় না। Safari তে File মেনু থেকে Add to Dock দিলে আলাদা অ্যাপের মতো চলে।
+Web boards are stored in that browser; clearing browser data clears the boards, so use **Save board file** from the menu for anything important. Direct LAN sharing, password lock, Word/PowerPoint import and the screenshot hotkey are Windows-app only.
 
-Share live এ এখন Copy invite link বাটন আছে। লিংকে সার্ভারের ঠিকানা আর কোড দুটোই থাকে। Mac ইউজার লিংকে ক্লিক করলে সরাসরি বোর্ডে ঢোকে। Windows অ্যাপে Join a live board এ লিংকটা পেস্ট করলেই হয়, Preferences এ আলাদা করে ঠিকানা বসাতে হয় না।
+## About the source
 
-ওয়েব ভার্শনে বোর্ড আর ফাইল ওই ব্রাউজারেই জমা থাকে। ব্রাউজারের ডেটা মুছলে বোর্ডও মুছে যায়, তাই দরকারি বোর্ড মেনু থেকে Save board file দিয়ে রেখে দাও। অফিস নেটওয়ার্কে সরাসরি শেয়ার, পাসওয়ার্ড লক, Word আর PowerPoint ফাইল এবং স্ক্রিনশট হটকি শুধু Windows অ্যাপে আছে।
+Built on Electron 45 with no server for core features. The main files are `main.js`, `preload.js` and the `renderer` folder. `scripts/build-vendor.js` builds pdf.js, three.js, ag-psd and other vendored libraries into `renderer/vendor`.
 
-সার্ভার আগে থেকে বসানো থাকলে নতুন ভার্শন তুলতে আবার deploy করতে হবে: `npm run web`, তারপর `server` ফোলডারে `npx wrangler deploy`।
+## Contributing
 
-## Mac এর জন্য DMG বানানো
+Issues and pull requests are welcome. For larger changes, please open an issue first to discuss what you'd like to change.
 
-DMG শুধু Mac এই বানানো যায়। Mac এ Node.js ইনস্টল করে এই সোর্স ফোল্ডারের `build-mac.command` এ Control চেপে ক্লিক করে Open দাও। কয়েক মিনিট পরে `release` ফোল্ডারে `Blackbox-<ভার্শন>-mac.dmg` তৈরি হবে। এটা Universal, মানে Apple Silicon আর Intel দুই ধরনের Mac এই চলবে, Rosetta চাইবে না।
+## License
 
-Claude Code দিয়ে করাতে চাইলে এই সোর্স ফোল্ডারে চালিয়ে বলো:
-
-```
-এই ফোল্ডারের Blackbox অ্যাপের Mac DMG বানাও। ধাপগুলো: npm install, npm run vendor, তারপর npx electron-builder --mac dmg --universal --publish never।
-package.json এ mac.identity "-" দেওয়া আছে, মানে ad hoc সাইন হবে, কোনো Apple সার্টিফিকেট লাগবে না। শেষে release ফোল্ডারের DMG টা খুলে অ্যাপটা চালিয়ে দেখো ঠিকমতো খুলছে কি না।
-```
-
-DMG যারা পাবে, তারা সেটা খুলে Blackbox কে Applications এ টেনে নেবে। অ্যাপটা Apple এর পেইড ডেভেলপার সার্টিফিকেট দিয়ে সাইন করা না, তাই প্রথমবার খুললে Mac আটকাবে। তখন System Settings এর Privacy & Security তে নিচের দিকে "Open Anyway" চাপতে হবে, একবারই। এই ধাপটাও বাদ দিতে চাইলে Apple Developer Program (বছরে ৯৯ ডলার) নিয়ে সাইন আর notarize করতে হবে।
+Blackbox is released under the [MIT License](LICENSE). © Hasan Jubair.
