@@ -14,16 +14,26 @@ Blackbox is a desktop app for pinning images, video, documents and 3D models ont
 
 ## Screenshots
 
-<!--
-TODO: add real screenshots. Drop PNGs into docs/screenshots/ and uncomment the lines below.
-Suggested shots: the main canvas with mixed media, the password-lock dialog, a live
-collaboration session showing other cursors, and a 3D model on the board.
--->
-<!-- ![The Blackbox canvas](docs/screenshots/canvas.png) -->
-<!-- ![A password-locked board](docs/screenshots/lock.png) -->
-<!-- ![Live collaboration with shared cursors](docs/screenshots/live.png) -->
+A fresh board — drop in media, or start from a built-in template:
 
-_Screenshots coming soon._
+![The Blackbox canvas](docs/screenshots/canvas.webp)
+
+Ready-made templates (Kanban, mind map, weekly plan, meeting notes, moodboard, storyboard):
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/template-kanban.webp" alt="Kanban board template"></td>
+    <td><img src="docs/screenshots/template-mindmap.webp" alt="Mind map template"></td>
+  </tr>
+</table>
+
+Live collaboration — share a code or an invite link and edit together in real time:
+
+![Sharing a board live](docs/screenshots/live-sharing.webp)
+
+Everything on the board menu — export, print, password lock, version history and more:
+
+![The board menu](docs/screenshots/board-menu.png)
 
 ---
 
