@@ -130,4 +130,4 @@ Issues and pull requests are welcome. For larger changes, please open an issue f
 
 ## License
 
-Blackbox is released under the [MIT License](LICENSE). © Hasan Jubair.
+Blackbox is released under the [MIT License](LICENSE). © Hassan.
